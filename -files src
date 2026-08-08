@@ -1,0 +1,12 @@
+[33m8478725[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mgh-pages[m[33m, [m[1;31morigin/gh-pages[m[33m)[m add about
+ about.html                      |   11 [32m+[m[31m-[m
+ directory.html                  |    2 [32m+[m[31m-[m
+ index.html                      |  384 [32m+++[m[31m----[m
+ profile.html                    |    2 [32m+[m[31m-[m
+ src/components/therapistcard.js |   64 [32m+[m[31m-[m
+ src/css/style.css               | 2350 [32m+++++++++++++++[m[31m------------------------[m
+ src/js/directory.js             |   76 [32m+[m[31m-[m
+ src/js/home.js                  |   19 [32m+[m[31m-[m
+ src/js/main.js                  |  136 [32m+[m[31m--[m
+ src/js/therapists.js            |   87 [32m+[m[31m-[m
+ 10 files changed, 1224 insertions(+), 1907 deletions(-)
