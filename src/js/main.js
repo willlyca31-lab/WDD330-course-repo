@@ -4,19 +4,19 @@ import "./css/darkmode.css";
 import "./css/about.css";
 
 
-import therapists from "./data/therapists.json";
+import therapists from "../data/therapists.json";
 
 
 import { createHeader }
-from "./components/header.js";
+from "../components/header.js";
 
 
 import { createFooter }
-from "./components/footer.js";
+from "../components/footer.js";
 
 
 import { initializeSearch }
-from "./js/search.js";
+from "./search.js";
 
 
 
@@ -149,7 +149,7 @@ initializeSearch(therapists);
 
 if (document.querySelector("#profile-container")) {
 
-    import("./js/profile.js");
+    import("./profile.js");
 
 }
 
@@ -160,6 +160,6 @@ if (document.querySelector("#profile-container")) {
 
 if (document.querySelector("#about-stats-container")) {
 
-    import("./js/about.js");
+    import("./about.js");
 
 }
