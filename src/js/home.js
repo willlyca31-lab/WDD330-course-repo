@@ -1,7 +1,7 @@
 import therapists from "../data/therapists.json";
 
 import { createTherapistCard }
-from "../components/TherapistCard.js";
+from "../components/Therapistcard.js";
 
 
 // =========================
@@ -153,19 +153,14 @@ function displayFeaturedTherapists() {
         return;
     }
 
-
-    featuredContainer.innerHTML = "";
-
-
-    therapists.slice(0, 3).forEach(
-        (therapist) => {
-
-            featuredContainer.innerHTML +=
-                createTherapistCard(therapist);
-
-        }
+    const featuredTherapists = therapists.filter(
+        (therapist) => therapist.featured === true
     );
 
+    featuredContainer.innerHTML =
+        featuredTherapists
+            .map(createTherapistCard)
+            .join("");
 }
 
 

@@ -1,38 +1,34 @@
 import "../css/style.css";
+import "../css/responsive.css";
+import "../css/darkmode.css";
 
 import therapists from "../data/therapists.json";
 
 import { createTherapistCard }
-from "../components/TherapistCard.js";
+from "../components/therapistcard.js";
 
 
 // =========================
 // Elements
 // =========================
 
-const container = document.querySelector(
-    "#therapist-container"
-);
+const container =
+    document.querySelector("#therapist-container");
 
-const searchForm = document.querySelector(
-    "#therapistSearch"
-);
+const searchForm =
+    document.querySelector("#therapistSearch");
 
-const searchInput = document.querySelector(
-    "#searchInput"
-);
+const searchInput =
+    document.querySelector("#searchInput");
 
-const specialtySelect = document.querySelector(
-    "#specialty"
-);
+const specialtySelect =
+    document.querySelector("#specialty");
 
-const languageSelect = document.querySelector(
-    "#language"
-);
+const languageSelect =
+    document.querySelector("#language");
 
-const locationSelect = document.querySelector(
-    "#location"
-);
+const locationSelect =
+    document.querySelector("#location");
 
 
 // =========================
@@ -52,19 +48,14 @@ function getUniqueValues(values) {
 // Populate Select
 // =========================
 
-function populateSelect(
-    select,
-    values
-) {
+function populateSelect(select, values) {
 
     if (!select) {
         return;
     }
 
-
     const uniqueValues =
         getUniqueValues(values);
-
 
     uniqueValues.forEach((value) => {
 
@@ -91,7 +82,8 @@ function populateFilters() {
     populateSelect(
         specialtySelect,
         therapists.map(
-            (therapist) => therapist.specialty
+            (therapist) =>
+                therapist.specialty
         )
     );
 
@@ -99,7 +91,8 @@ function populateFilters() {
     populateSelect(
         languageSelect,
         therapists.flatMap(
-            (therapist) => therapist.languages
+            (therapist) =>
+                therapist.languages
         )
     );
 
@@ -107,7 +100,8 @@ function populateFilters() {
     populateSelect(
         locationSelect,
         therapists.map(
-            (therapist) => therapist.location
+            (therapist) =>
+                therapist.location
         )
     );
 
@@ -124,14 +118,13 @@ function displayTherapists(list) {
         return;
     }
 
-
     container.innerHTML = "";
 
 
     if (list.length === 0) {
 
         container.innerHTML = `
-            <p>
+            <p class="no-results">
                 No therapists found matching
                 your search.
             </p>
@@ -143,8 +136,10 @@ function displayTherapists(list) {
 
     list.forEach((therapist) => {
 
-        container.innerHTML +=
-            createTherapistCard(therapist);
+        container.insertAdjacentHTML(
+            "beforeend",
+            createTherapistCard(therapist)
+        );
 
     });
 
@@ -179,7 +174,9 @@ function filterTherapists() {
         (therapist) => {
 
 
+            // =========================
             // Search
+            // =========================
 
             const matchesSearch =
                 !search ||
@@ -204,14 +201,18 @@ function filterTherapists() {
                 );
 
 
+            // =========================
             // Specialty
+            // =========================
 
             const matchesSpecialty =
                 !specialty ||
                 therapist.specialty === specialty;
 
 
+            // =========================
             // Language
+            // =========================
 
             const matchesLanguage =
                 !language ||
@@ -220,7 +221,9 @@ function filterTherapists() {
                 );
 
 
+            // =========================
             // Location
+            // =========================
 
             const matchesLocation =
                 !location ||
@@ -255,14 +258,11 @@ function loadSearchParameters() {
     const search =
         params.get("search");
 
-
     const specialty =
         params.get("specialty");
 
-
     const language =
         params.get("language");
-
 
     const location =
         params.get("location");
@@ -313,14 +313,10 @@ if (searchForm) {
 
             event.preventDefault();
 
-
             const results =
                 filterTherapists();
 
-
-            displayTherapists(
-                results
-            );
+            displayTherapists(results);
 
         }
     );
