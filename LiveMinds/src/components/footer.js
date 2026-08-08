@@ -103,7 +103,7 @@ export function createFooter() {
 
                 <a
                     class="footer-linkedin"
-                    href="https://www.linkedin.com/in/wilson-cardichon-893078134/"
+                    href="https://www.linkedin.com/in/wilsonn-cardichon-893078134/"
                     target="_blank"
                     rel="noopener noreferrer">
 
