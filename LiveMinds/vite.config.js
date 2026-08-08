@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import { resolve } from "path";
 
 export default defineConfig({
-    base: "/livesminds/",
+    base: "/WDD330-course-repo/",
 
     build: {
         rollupOptions: {
